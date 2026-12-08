@@ -3,34 +3,28 @@ class Solution {
 
         long totalSum = 0;
 
-        // Calculate total sum
-        for (int num : nums) {
-            totalSum += num;
+        for (int i = 0; i < nums.length; i++) {
+            totalSum += nums[i];
         }
 
         long leftSum = 0;
         long minDiff = Long.MAX_VALUE;
         int ans = 0;
 
-        // Traverse the array
         for (int i = 0; i < nums.length; i++) {
 
             leftSum += nums[i];
 
-            // Calculate left average
             long leftAvg = leftSum / (i + 1);
 
-            // Calculate right average
             long rightAvg = 0;
 
             if (i < nums.length - 1) {
                 rightAvg = (totalSum - leftSum) / (nums.length - i - 1);
             }
 
-            // Calculate average difference
             long diff = Math.abs(leftAvg - rightAvg);
 
-            // Update minimum difference
             if (diff < minDiff) {
                 minDiff = diff;
                 ans = i;
