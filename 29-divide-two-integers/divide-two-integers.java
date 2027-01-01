@@ -16,7 +16,7 @@ class Solution {
             a -= temp;
             result += multiple;
         }
-        if ((dividend < 0) ^ (divisor < 0)) {
+        if ((dividend < 0)^(divisor < 0)) {
             result = -result;
         }
         return (int) result;
